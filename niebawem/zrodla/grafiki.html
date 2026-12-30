@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../strona/fonts.css"><style>
+*{box-sizing:border-box;margin:0}body{background:#888}
+.g{position:relative;overflow:hidden;width:var(--w);height:var(--h);font:500 calc(var(--u)*3.6)/1.3 "Sofia Sans";color:#3a0a14;background:#f7b3c6;--u:calc(var(--w)/100)}
+.g.czer{background:#d2190c;color:#fff}.g.bord{background:#3a0a14;color:#fff}.g.bial{background:#fff}
+.g h1{font:800 calc(var(--u)*var(--s,17))/.94 "Sofia Sans Extra Condensed";text-wrap:balance;letter-spacing:-.005em}
+.g .t{position:absolute;left:6.5%;right:6.5%;top:var(--top,6.5%);display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*2.6);z-index:2}.g i{font-style:normal;white-space:nowrap}
+.g .t p{font-size:calc(var(--u)*var(--ps,5));line-height:1.2;text-wrap:balance}
+.g img{position:absolute}.g .z{position:absolute;left:6.5%;right:6.5%;bottom:var(--dol,5%);display:flex;justify-content:space-between;font:800 calc(var(--u)*5)/1 "Sofia Sans Extra Condensed";z-index:3}
+.g .z span{font:600 calc(var(--u)*3)/1.4 "Sofia Sans";align-self:end}
+.l{display:grid;gap:calc(var(--u)*2.7)}.l div b{display:block;font:800 calc(var(--u)*11)/.9 "Sofia Sans Extra Condensed"}.l div{font-size:calc(var(--u)*4.4);border-top:4px solid #f7b3c6;padding-top:calc(var(--u)*1.6)}
+mark{background:#d2190c;color:#fff;padding:0 .18em;-webkit-box-decoration-break:clone}
+</style></head><body><script>
+const I = '../strona/img/';
+// img: [plik, szerokość %, left %, bottom %]
+const obr = (n, w, l, b) => `<img src="${I}${n}.webp" style="width:${w}%;left:${l}%;bottom:${b}%">`;
+const P = [1080, 1350], S = [1080, 1920], X = [1600, 900];
+const g = (id, [w, h], kl, t, o = {}) => ({ id, w, h, kl, html: `${o.img || ''}<div class="t" style="${o.st || ''}">${t}</div>${o.z === false ? '' : `<div class="z" style="${o.zs || ''}">Niebawem<span>${o.r || ''}</span></div>`}` });
+const h = (t, s = 17) => `<h1 style="--s:${s}">${t}</h1>`, p = (t, s = 5) => `<p style="--ps:${s}">${t}</p>`;
+const lista = a => `<div class="l">${a.map(([x, y]) => `<div><b>${x}</b>${y}</div>`).join('')}</div>`;
+const ZD = '<mark>AI-native</mark>, <mark>vertically integrated</mark>, <mark>agentic</mark> infrastructure platform <mark>leveraging</mark> <mark>proprietary</mark> <mark>multi-agent orchestration</mark> to <mark>unlock</mark> <mark>scalable</mark>, <mark>autonomous</mark> <mark>workflows</mark>';
+const G = [
+  g('post-01-start', P, '', h('Budujemy przyszłość. Będzie niebawem.', 17.5), { img: obr('hero', 80, 14, -8), z: false }),
+  g('post-02-stealth', P, '', h('Jesteśmy w trybie stealth.', 20) + p('Nikt o nas nie pytał.', 6), { img: obr('stealth', 94, 6, 1) }),
+  g('post-03-jednorozec', P, '', h('Potencjał na jednorożca', 19) + p('Wycena: 0 zł. Róg jest prawdziwy.', 5.6), { img: obr('unicorn', 86, 12, -6), z: false }),
+  g('post-04-wzrost', P, 'bial', h('Wzrost jest wykładniczy.', 20) + p('Osie są poufne.', 6), { img: obr('chart', 112, -6, 3) }),
+  g('post-05-platforma', P, 'czer', h('Nie jesteśmy <i>SaaS-em</i>. Jesteśmy platformą.', 27) + p('Po ludzku: SaaS.', 8)),
+  g('post-06-slownik', P, 'bord', lista([['Synergies', 'Będą zwolnienia.'], ['Lean startup', 'Nie ma budżetu.'], ['Enterprise-grade', 'Drożej i z fakturą na 60 dni.'], ['Holistic approach', 'Nie wiemy, od czego zacząć.'], ['Recurring revenue', 'Klient zapomniał anulować.']]), { r: 'Słownik, 5 ze 100' }),
+  g('post-07-detektor', P, 'bial', `<h1 style="--s:46;color:#d2190c;line-height:.8">69%</h1>` + h('buzzwordów w naszym własnym pitchu', 11) + `<p style="--ps:4.6;line-height:1.55;text-wrap:wrap">We’re an ${ZD}…</p>`, { r: 'Sprawdź swój w detektorze' }),
+  g('post-08-wersja-2', P, '', h('Wersja 2.0 jest gotowa.', 20) + p('Też pod przykryciem.', 6), { img: obr('small', 108, -4, -8), z: false }),
+  g('karuzela-1', P, '', h('Nasz pitch deck', 27) + p('8 slajdów, 0 zł przychodu', 5.4), { img: obr('hero', 80, 14, -8), z: false }),
+  g('karuzela-2', P, 'czer', p('Problem', 5) + h('Jest wart bilion dolarów.', 30) + p('Nie ustaliliśmy jeszcze czyj.', 7), { r: '2/8' }),
+  g('karuzela-3', P, 'bial', p('Rozwiązanie', 5) + h('System operacyjny dla wszystkiego.', 27) + p('Na razie lista zadań.', 7), { r: '3/8' }),
+  g('karuzela-4', P, 'bord', p('Rynek', 5) + h('Wszyscy ludzie.', 38) + p('Także śpiący.', 7), { r: '4/8' }),
+  g('karuzela-5', P, '', p('Wzrost', 5) + h('Wykładniczy', 25) + p('Osie pokażemy po podpisaniu umowy o poufności.', 5.4), { img: obr('chart', 112, -6, 3), r: '5/8' }),
+  g('karuzela-6', P, '', p('Zespół', 5) + h('<i>Best-in-class</i>', 25) + p('Klasa jest jednoosobowa.', 5.4), { img: obr('stealth', 94, 6, 1), r: '6/8' }),
+  g('karuzela-7', P, 'czer', p('Runda', 5) + h('Szukamy 0 zł.', 42) + p('To pierwsza runda, którą na pewno zamkniemy.', 7), { r: '7/8' }),
+  g('karuzela-8', P, '', h('Dopiero zaczynamy.', 23) + p('Wklej swój pitch do naszego detektora.', 5.6), { img: obr('small', 108, -4, -8), z: false }),
+  g('story-1-zgadnij', S, '', h('Zgadnij, co jest pod spodem', 21), { img: obr('hero', 104, 0, 9), st: '--top:14%', z: false }),
+  g('story-2-quiz', S, 'bord', p('Startup czy horoskop?', 7) + h('„Jesteś o krok od czegoś znacznie większego”', 25), { st: '--top:15%', zs: '--dol:14%' }),
+  g('story-3-przetlumacz', S, 'czer', p('Przetłumacz na ludzki', 7) + h('Operational excellence', 30) + p('Faktury wychodzą na czas.', 8.4), { st: '--top:15%', zs: '--dol:14%' }),
+  g('story-4-detektor', S, 'bial', h('Ile <i>LARP-u</i> ma Twój pitch?', 23) + `<h1 style="--s:52;color:#d2190c;line-height:.8">69%</h1>` + p('Tyle ma nasz. Wklej swój.', 6.4), { st: '--top:15%', zs: '--dol:14%' }),
+  g('x-1-trendy', X, '', h('Nie gonimy trendów. Tworzymy je.', 12.5) + p('Rok temu robiliśmy NFT.', 3.4), { img: obr('hero', 58, 44, -8), st: 'right:46%;--top:11%', zs: 'font-size:52px' }),
+  g('x-2-excel', X, 'czer', h('Burzymy przestarzałe paradygmaty.', 16.5) + p('Zastąpiliśmy Excela gorszym Excelem.', 4), { st: '--top:9%', zs: 'font-size:52px' }),
+  g('profil-avatar', [800, 800], '', '', { img: obr('hero', 128, -13, -26), z: false }),
+  g('profil-baner-linkedin', [1128, 191], '', h('System operacyjny dla wszystkiego', 7.2), { img: obr('hero', 33, 70, -73), st: 'left:22%;right:30%;--top:14%', z: false }),
+  g('profil-baner-x', [1500, 500], '', h('Budujemy przyszłość. Będzie niebawem.', 9.6), { img: obr('hero', 44, 60, -34), st: 'left:25%;right:35%;--top:10%', z: false }),
+  g('og', [1200, 630], '', h('Budujemy przyszłość. Będzie niebawem.', 12), { img: obr('hero', 62, 42, -14), st: 'left:5%;right:46%;--top:10%', z: false }),
+];
+document.body.innerHTML = G.map(x => `<div class="g ${x.kl}" id="${x.id}" style="--w:${x.w}px;--h:${x.h}px">${x.html}</div>`).join('');
+
+// Dopasowanie: największy nagłówek, który mieści się nad obiektem i nad podpisem.
+const GORA = { hero: .2, small: .54, stealth: .18, chart: .18, unicorn: .13 };
+const miesci = e => {
+  const r = e.getBoundingClientRect(), t = e.querySelector('.t'), tr = t.getBoundingClientRect(), z = e.querySelector('.z'), im = e.querySelector('img');
+  let lim = (z ? z.getBoundingClientRect().top : r.bottom) - r.width * .03;
+  if (im && r.height > r.width) { const q = im.getBoundingClientRect(); lim = Math.min(lim, q.top + q.height * GORA[im.getAttribute('src').split('/').pop().split('.')[0]] - r.width * .012); }
+  return tr.bottom <= lim && [...t.querySelectorAll('h1,p')].every(h => h.scrollWidth <= h.clientWidth + 1);
+};
+const dopasuj = async () => {
+  await Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]);
+  for (const e of document.querySelectorAll('.g')) { let k = 1; const hs = [...e.querySelectorAll('h1')], s0 = hs.map(x => +x.style.getPropertyValue('--s')); while (!miesci(e) && k > .4) { k -= .02; hs.forEach((x, i) => x.style.setProperty('--s', s0[i] * k)); } }
+  return [...document.querySelectorAll('.g')].filter(e => !miesci(e)).map(e => e.id);
+};
+</script></body></html>

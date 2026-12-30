@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../strona/fonts.css"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#f7b3c6;color:#3a0a14;font-family:"Sofia Sans"}
+#o{position:absolute;inset:0;transform-origin:50% 68%}#o img{position:absolute;width:1130px;left:-25px;bottom:215px;visibility:hidden}
+#t{position:absolute;left:70px;right:150px;top:190px}.pl #t{top:600px;right:70px}.pl p{font-size:104px}h1{font:800 190px/.94 "Sofia Sans Extra Condensed";text-wrap:balance}p{font-size:68px;line-height:1.2;font-weight:600;margin-top:34px;text-wrap:balance}
+</style></head><body><div id="o"></div><div id="t"><h1></h1><p></p></div><script>
+const I='../strona/img/',src=['hero','small',...Array.from({length:24},(_,i)=>'seq/'+String(i).padStart(2,'0'))];
+document.getElementById('o').innerHTML=src.map(s=>`<img src="${I}${s}.webp">`).join('');
+const im=[...document.images],H=document.querySelector('h1'),Pp=document.querySelector('p');
+const R='#f7b3c6',C='#d2190c',B='#3a0a14',W='#fff';
+// [od, tło, kolor, obraz, nagłówek, tekst, rozmiar]
+window.KADRY=[[0,R,B,'hero','Po miesiącach w trybie stealth','',180],[2.1,R,B,'hero','pokazujemy produkt.','',190],[4,R,B,'film','','',190],[5.2,R,B,'small','Wersja 2.0','',250],[7,R,B,'small','Wersja 2.0','Też pod przykryciem.',250],
+[9.2,C,W,'','AI\u2011native','Dodaliśmy czat.',330],[10.7,B,W,'','Synergies','Będą zwolnienia.',320],[12.2,W,B,'','Lean startup','Nie ma budżetu.',330],[13.7,R,B,'hero','Dopiero zaczynamy.','Detektor buzzwordów w bio',180]];
+window.DL=16.5;
+window.seek=t=>{let i=KADRY.length-1;while(KADRY[i][0]>t)i--;const[od,bg,c,o,a,b,s]=KADRY[i];document.body.style.background=bg;document.body.style.color=c;document.body.className=o||a===''?'':'pl';
+let n=o==='film'?2+Math.min(23,Math.floor((t-od)*21)):src.indexOf(o);im.forEach((e,k)=>e.style.visibility=o&&k===n?'visible':'hidden');
+H.textContent=a;H.style.fontSize=s+'px';Pp.textContent=b;
+const z=t<4?1+t*.018:t<9.2?1.072-(Math.min(t,5.2)-4)*.06:1+(t-13.7)*.012;document.getElementById('o').style.transform=`scale(${o?z:1})`;};
+</script></body></html>

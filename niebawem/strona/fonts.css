@@ -1,0 +1,4 @@
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:1 1000;font-display:swap;src:url(fonts/sofia-xc-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:1 1000;font-display:swap;src:url(fonts/sofia-xc-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Sofia Sans";font-weight:1 1000;font-display:swap;src:url(fonts/sofia-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Sofia Sans";font-weight:1 1000;font-display:swap;src:url(fonts/sofia-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212}

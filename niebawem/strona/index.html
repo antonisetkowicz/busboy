@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Niebawem</title>
+<meta name="claude:search" content="Strona satyrycznego startupu Niebawem, którego produkt jest wiecznie pod przykryciem. Można odsłonić płachtę, wkleić pitch do detektora buzzwordów i zobaczyć tłumaczenie na ludzki, wylosować pitch oraz przeszukać słownik 100 startupowych fraz. Różowe tło, czerwona tkanina na cokole, duże wąskie litery. Parodia landing page, generator buzzwordów, bullshit detector.">
+<meta name="description" content="System operacyjny dla wszystkiego. Na razie pod przykryciem. Działa za to detektor buzzwordów.">
+<meta property="og:title" content="Niebawem. Budujemy przyszłość."><meta property="og:description" content="Wklej pitch, powiemy, co naprawdę znaczy."><meta property="og:image" content="img/og.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/ikona.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--roz:#f7b3c6;--czer:#d2190c;--bord:#3a0a14;--bial:#fff;--jasny:#ffe3ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--roz);color:var(--bord);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.xc{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,8.4vw,112px);line-height:.96}
+h2{font-size:clamp(40px,5.6vw,72px)}
+h3{font-size:clamp(28px,3vw,38px)}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header{padding:14px max(5vw,16px)}header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+header .xc{font-size:32px;margin-right:auto}header a{text-decoration:none;font-weight:600;padding:10px 0}header a:hover{text-decoration:underline}
+button,.btn{font:700 17px/1.2 "Sofia Sans",sans-serif;min-height:48px;padding:12px 22px;border:2px solid var(--bord);background:none;color:var(--bord);cursor:pointer;border-radius:0;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:var(--bord);color:var(--bial)}
+.main{background:var(--czer);border-color:var(--czer);color:#fff}.main:hover{background:var(--bord);border-color:var(--bord)}
+:focus-visible{outline:3px solid var(--bord);outline-offset:3px}
+.akcje{display:flex;flex-wrap:wrap;gap:12px}
+#start{padding:0 max(5vw,16px);overflow:clip}
+#start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:0 24px}
+#start .t{display:grid;gap:24px;padding:32px 0 48px;position:relative;z-index:1}#start p{font-size:clamp(17px,1.6vw,21px);max-width:40ch}
+.scena{position:relative;aspect-ratio:1500/1650;margin:-16% -12% -5% -20%}.scena img,.scena canvas{position:absolute;inset:0;width:100%;height:100%}
+#podpis{min-height:3em;font-weight:600}
+#co{background:var(--czer);color:#fff}
+#co p{margin-top:12px}
+.gloss{display:flex;flex-wrap:wrap;gap:22px .32em;font-size:clamp(34px,5.4vw,74px);margin-top:36px}
+.gloss span{display:grid;align-content:start;line-height:.95}.gloss small{font:500 16px/1.3 "Sofia Sans",sans-serif;border-top:2px solid var(--roz);color:#fff;padding-top:7px;margin-top:8px;width:0;min-width:100%}
+#detektor{background:#fff}
+.narz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px}
+.wej{display:grid;gap:14px;grid-template-rows:auto 1fr auto}label{font-weight:700}
+textarea,input{font:18px/1.5 "Sofia Sans",sans-serif;color:var(--bord);background:var(--jasny);border:2px solid var(--bord);border-radius:0;padding:14px;width:100%}
+textarea{min-height:240px;resize:vertical}
+.wyn{background:var(--roz);padding:clamp(20px,3vw,36px);display:grid;gap:18px;align-content:start}
+.licz{display:flex;flex-wrap:wrap;align-items:end;gap:6px 22px}.licz b{font-size:clamp(96px,13vw,176px);line-height:.74;color:var(--czer);padding-top:.1em}.licz h3{flex:1 1 180px}
+#pod{font-size:18px;line-height:1.7;overflow-wrap:anywhere}mark{background:var(--czer);color:#fff;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px;padding:9px 0;border-top:1px solid #3a0a1440}dt{font-weight:700}dd{margin:0}
+#tl{max-height:300px;overflow:auto}
+.siatka{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;margin-top:24px}
+.siatka article{display:grid;gap:10px;align-content:end}.siatka img{width:100%;display:block}.siatka .sz{grid-column:1/-1;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:10px 40px}.siatka .sz div{display:grid;gap:10px}
+.fakty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:3px solid var(--bord);margin-top:48px;padding-top:20px}.fakty b{display:block;font-size:clamp(64px,8vw,112px);line-height:.85}
+#slownik{background:#fff}
+.filtr{display:grid;gap:14px;margin:28px 0}.filtr input{max-width:520px}.kat{display:flex;flex-wrap:wrap;gap:8px}.kat button{min-height:44px;padding:8px 16px;font-size:16px}.kat [aria-pressed=true]{background:var(--bord);color:#fff}
+#lista{columns:2;column-gap:48px}#lista div{break-inside:avoid}
+#cennik{background:var(--czer);color:#fff}#cennik .p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+#cennik article{background:#fff;color:var(--bord);padding:26px;display:grid;gap:12px;align-content:start}#cennik article b{font-size:92px;line-height:.8;color:var(--czer)}#cennik ul{margin:0;padding-left:1.1em}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin-top:32px}.faq h3{margin-bottom:8px}
+footer{background:var(--bord);color:#fff}footer .in{display:grid;gap:18px}footer h2{font-size:clamp(56px,11vw,160px);line-height:.85}
+footer :focus-visible,#cennik :focus-visible{outline-color:#fff}
+@media(max-width:820px){#start .in,.narz,.siatka,.siatka .sz,.faq,#cennik .p{grid-template-columns:minmax(0,1fr)}#start .t{padding-bottom:0}.scena{margin:-24% -14% -6%}#lista{columns:1}.fakty{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){header a{font-size:16px}header .in{gap:0 18px}header .xc{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="in"><b class="xc">Niebawem</b><a href="#detektor">Detektor</a><a href="#slownik">Słownik</a><a href="#cennik">Cennik</a><a href="#pytania">Pytania</a></div></header>
+
+<section id="start"><div class="in">
+<div class="t"><h1>Budujemy przyszłość. Będzie niebawem.</h1>
+<p>Niebawem to system operacyjny dla wszystkiego. Na razie pod przykryciem. Działa za to detektor buzzwordów: wklej pitch, a powiemy, co naprawdę znaczy.</p>
+<div class="akcje"><button class="main" id="odslon">Odsłoń produkt</button><a class="btn" href="#detektor">Sprawdź swój pitch</a></div>
+<p id="podpis" role="status"></p></div>
+<div class="scena"><img id="kadr" src="img/hero.webp" alt="Coś dużego pod czerwoną płachtą, na białym cokole z tabliczką Niebawem" width="1500" height="1650"><canvas id="film" width="900" height="990" hidden></canvas></div>
+</div></section>
+
+<section id="co" class="band"><div class="in"><h2>Czym się zajmujemy, z tłumaczeniem</h2>
+<div class="gloss xc" id="gloss"></div></div></section>
+
+<section id="detektor" class="band"><div class="in"><h2>Detektor buzzwordów</h2>
+<p style="margin-top:14px">Nasz autorski silnik AI. Bez AI: to lista słów i kilka linijek kodu. Tekst nie opuszcza Twojej przeglądarki.</p>
+<div class="narz"><div class="wej"><label for="tekst">Wklej pitch, post z LinkedIna albo stronę „O nas”</label>
+<textarea id="tekst" spellcheck="false"></textarea>
+<div class="akcje"><button class="main" id="los">Wylosuj pitch</button><button id="pl">Przykład po polsku</button><button id="kon">Przykład konkretny</button><button id="czysc">Wyczyść</button></div></div>
+<div class="wyn"><div class="licz"><b class="xc" id="proc"></b><h3 id="ocena"></h3></div><p id="stat"></p><div id="pod"></div><dl id="tl" tabindex="0" aria-label="Tłumaczenie fraz"></dl><div class="akcje"><button id="kopiuj">Kopiuj wynik</button></div></div>
+</div></div></section>
+
+<section id="firma" class="band"><div class="in"><h2>Jesteśmy bardziej platformą niż firmą</h2>
+<div class="siatka">
+<article><img src="img/stealth.webp" alt="Postać pod czerwoną płachtą siedzi przy biurku z laptopem" loading="lazy"><h3>Zespół działa w trybie stealth</h3><p>Liczy jedną osobę. Siedzi pod spodem i odpisuje na maile jako „my”.</p></article>
+<article><img src="img/unicorn.webp" alt="Głowa jednorożca pod płachtą, wystaje złoty róg" loading="lazy"><h3>Mamy potencjał na jednorożca</h3><p>Wycena wynosi 0 zł. Róg jest prawdziwy.</p></article>
+<article class="sz"><img src="img/chart.webp" alt="Rosnący wykres słupkowy przykryty czerwoną płachtą" loading="lazy"><div><h3>Wzrost jest wykładniczy</h3><p>Osie zostały pod spodem. Pokażemy je po podpisaniu umowy o poufności.</p></div></article>
+</div>
+<div class="fakty"><div><b class="xc">0</b>klientów</div><div><b class="xc">0 zł</b>przychodu rocznie, stabilnie</div><div><b class="xc">0 zł</b>kosztów miesięcznie, więc pieniądze się nie skończą</div><div><b class="xc">100</b>buzzwordów, wszystkie wdrożone</div></div>
+</div></section>
+
+<section id="slownik" class="band"><div class="in"><h2>Sto buzzwordów po ludzku</h2>
+<div class="filtr"><label for="szukaj">Szukaj w słowniku</label><input id="szukaj" type="search" placeholder="np. synergies albo Excel"><div class="kat" id="kat"></div></div>
+<dl id="lista"></dl><p id="brak" hidden>Nie mamy tego słowa. Możliwe, że coś znaczy.</p></div></section>
+
+<section id="cennik" class="band"><div class="in"><h2>Trzy plany, jeden produkt</h2><div class="p">
+<article><h3>Free</h3><b class="xc">0 zł</b><p>Dla osób, które chcą sprawdzić.</p><ul><li>Detektor bez limitu</li><li>Cały słownik</li><li>Losowanie pitchu</li></ul></article>
+<article><h3>Pro</h3><b class="xc">0 zł</b><p>Dla osób, które lubią słowo „Pro”.</p><ul><li>Wszystko z planu Free</li><li>Poczucie, że to inwestycja</li></ul></article>
+<article><h3>Enterprise</h3><b class="xc">0 zł</b><p>Dla firm, które mają dział zakupów.</p><ul><li>Wszystko z planu Pro</li><li>Dojście do tego po czterech spotkaniach</li></ul></article>
+</div></div></section>
+
+<section id="pytania" class="band"><div class="in"><h2>Pytania inwestorów</h2><div class="faq">
+<div><h3>Co jest pod płachtą?</h3><p>Mniejsza płachta. Można sprawdzić na górze strony.</p></div>
+<div><h3>Kiedy premiera?</h3><p>Nazwa firmy jest jednocześnie odpowiedzią.</p></div>
+<div><h3>Jaka jest Wasza przewaga?</h3><p>Nikt inny nie chce tego robić.</p></div>
+<div><h3>Czy można zainwestować?</h3><p>Nie. Niebawem to żart, nie spółka. Detektor i słownik są prawdziwe i darmowe.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><h2>Dopiero zaczynamy.</h2><p>Niebawem to satyra. Firma nie istnieje, nie zbiera pieniędzy, adresów ani danych. Jeśli rozpoznajesz tu swój pitch, wklej go do <a href="#detektor">detektora</a>.</p></div></footer>
+
+<script src="slownik.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+const OST = 'We’re an AI-native, vertically integrated, agentic infrastructure platform leveraging proprietary multi-agent orchestration to unlock scalable, autonomous workflows across a trillion-dollar underserved market.';
+const PL = 'Tworzymy holistyczny ekosystem nowej generacji. Dzięki synergii, autorskim algorytmom i skalowalnym rozwiązaniom uwalniamy potencjał innowacji i na nowo definiujemy branżę. Dopiero zaczynamy!';
+const KON = 'Robimy program do wystawiania faktur. Kosztuje 29 zł miesięcznie, używa go 140 firm. Faktura powstaje w 40 sekund.';
+
+// Zdanie z tłumaczeniem pod spodem
+[['We’re an AI-native,', 'dodaliśmy czat'], ['vertically integrated,', 'robimy wszystko sami, bo nas nie stać'], ['agentic infrastructure platform', 'to jest strona internetowa'], ['leveraging proprietary', 'używamy cudzego'], ['multi-agent orchestration', 'trzy prompty we właściwej kolejności'], ['to unlock scalable, autonomous workflows', 'jeśli A, to B, ale w chmurze'], ['across a trillion-dollar', 'liczba z wyszukiwarki'], ['underserved market.', 'zapytaliśmy, nie chcą']]
+  .forEach(([a, b]) => { const s = el('span', a); s.append(el('small', b)); $('gloss').append(s); });
+
+// Detektor
+let wynik;
+const licz = () => {
+  const t = $('tekst').value, w = wynik = analizuj(t);
+  $('proc').textContent = w.proc + '%'; $('ocena').textContent = w.ocena;
+  $('stat').textContent = `Słów: ${w.slow}, z tego w buzzwordach: ${w.buzz}. Konkretnych liczb: ${w.konkrety}.`;
+  const p = $('pod'); p.replaceChildren(); let i = 0;
+  for (const k of w.trafienia) { p.append(t.slice(i, k.a), el('mark', k.t)); i = k.b; } p.append(t.slice(i));
+  $('tl').replaceChildren(...[...new Set(w.trafienia.map(k => k.x))].map(x => { const d = el('div'); d.append(el('dt', x.f), el('dd', x.p)); return d; }));
+};
+const ustaw = t => { $('tekst').value = t; $('tekst').dispatchEvent(new Event('input', { bubbles: true })); };
+$('tekst').value = OST; $('tekst').addEventListener('input', licz); licz();
+$('los').onclick = () => ustaw(losujPitch().tekst); $('pl').onclick = () => ustaw(PL); $('kon').onclick = () => ustaw(KON);
+$('czysc').onclick = () => { ustaw(''); $('tekst').focus(); };
+$('kopiuj').onclick = async e => {
+  const b = e.currentTarget, w = wynik, t = `Mój pitch: ${w.proc}% buzzwordów (${w.ocena}). Konkretnych liczb: ${w.konkrety}.` + (w.trafienia.length ? '\n\nPo ludzku:\n' + [...new Set(w.trafienia.map(k => k.x))].map(x => `${x.f}: ${x.p}`).join('\n') : '') + '\n\nSprawdzone detektorem Niebawem.';
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Skopiowane'; } catch { b.textContent = 'Przeglądarka nie pozwala kopiować'; }
+  setTimeout(() => { b.textContent = 'Kopiuj wynik'; }, 1800);
+};
+
+// Słownik
+let kat = '';
+const bez = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f’']/g, '');
+const lista = () => {
+  const q = bez($('szukaj').value.trim()), r = FRAZY.filter(x => (!kat || x.kat === kat) && bez(x.f + ' ' + x.p).includes(q));
+  $('lista').replaceChildren(...r.map(x => { const d = el('div'); d.append(el('dt', x.f), el('dd', x.p)); return d; })); $('brak').hidden = !!r.length;
+};
+$('kat').append(...['', ...SLOWNIK.map(k => k[0])].map(k => { const b = el('button', k || 'Wszystkie'); b.setAttribute('aria-pressed', k === kat); b.onclick = () => { kat = k; [...$('kat').children].forEach(c => c.setAttribute('aria-pressed', c === b)); lista(); }; return b; }));
+$('szukaj').addEventListener('input', lista); lista();
+
+// Odsłanianie
+const N = 24, kl = [], cv = $('film'), cx = cv.getContext('2d'), wolno = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const maly = new Image(); 
+addEventListener('load', () => { maly.src = 'img/small.webp'; if (!wolno) for (let i = 0; i < N; i++) { kl[i] = new Image(); kl[i].src = `img/seq/${String(i).padStart(2, '0')}.webp`; } });
+let krok = 0, gra = false;
+const graj = (wstecz, koniec) => {
+  if (wolno || kl.length < N || kl.some(k => !k.complete || !k.naturalWidth)) return koniec();
+  gra = true; const t0 = performance.now();
+  const f = t => { const i = Math.min(N - 1, Math.max(0, Math.floor((t - t0) / 42))), k = kl[wstecz ? N - 1 - i : i];
+    cx.clearRect(0, 0, 900, 990); cx.drawImage(k, 0, 0, 900, 990); cv.hidden = false; $('kadr').style.visibility = 'hidden';
+    if (i < N - 1) requestAnimationFrame(f); else { gra = false; koniec(); } };
+  requestAnimationFrame(f);
+};
+const stan = (src, alt, b, p) => { $('kadr').src = src; $('kadr').alt = alt; $('kadr').decode().catch(() => {}).then(() => { $('kadr').style.visibility = ''; cv.hidden = true; }); $('odslon').textContent = b; $('podpis').textContent = p; };
+$('odslon').onclick = () => {
+  if (gra) return;
+  if (krok === 0) graj(false, () => { krok = 1; stan('img/small.webp', 'Mniejsza rzecz pod mniejszą czerwoną płachtą na tym samym cokole', 'Odsłoń dalej', 'To jest wersja 2.0. Też pod przykryciem.'); });
+  else if (krok === 1) { krok = 2; $('odslon').textContent = 'Zakryj z powrotem'; $('podpis').textContent = 'Dalej wchodzą tylko inwestorzy. Premiera niebawem.'; }
+  else graj(true, () => { krok = 0; stan('img/hero.webp', 'Coś dużego pod czerwoną płachtą, na białym cokole z tabliczką Niebawem', 'Odsłoń produkt', ''); });
+};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
