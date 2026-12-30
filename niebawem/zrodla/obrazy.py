@@ -14,5 +14,8 @@ def fade(im):
     return Image.fromarray(a.astype('uint8'))
 for f in glob.glob(src + '/f_*.png'):
     n = os.path.basename(f)[2:-4]; im = fade(Image.open(f)); im.save(f'{out}/{n}.webp', quality=86, method=6); print(n, im.size)
-for f in glob.glob(src + '/seq/*.png'):
-    fade(Image.open(f)).save(f'{out}/seq/{os.path.basename(f)[:-4]}.webp', quality=74, method=5)
+# Klatki: katalog tall ma wyższy kadr (900x1790) dla momentu, gdy płachta wylatuje; resztę dopełnia pusta góra.
+for f in sorted(glob.glob(src + '/seq/*.png')):
+    n = os.path.basename(f); t = f'{src}/tall/{n}'
+    im = Image.open(t if os.path.exists(t) else f).convert('RGBA'); c = Image.new('RGBA', (900, 1790)); c.paste(im, (0, 1790 - im.height))
+    fade(c).save(f'{out}/seq/{n[:-4]}.webp', quality=74, method=5)

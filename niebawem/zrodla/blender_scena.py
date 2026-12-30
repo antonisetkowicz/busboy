@@ -113,7 +113,7 @@ def area(loc,size,e,col=(1,1,1)):
     l=bpy.data.lights.new('a','AREA');l.energy=e;l.size=size;l.color=col;o=bpy.data.objects.new('a',l);sc.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector((0,0,1.6))-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 area((-4.5,-5.5,8.5),2.0,1250,(1,.95,.9));area((6,-4,3),5,130,(1,.8,.84));area((3,6,6),3,500,(1,.85,.85))
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(1,.72,.78,1);w.node_tree.nodes['Background'].inputs[1].default_value=.38
-cam=bpy.data.cameras.new('c');cam.sensor_width=36;cam.lens=36*16/ow;cz=tz+2.0;dist=15.8;co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
+cam=bpy.data.cameras.new('c');cam.sensor_width=36;cam.lens=36*16/ow;cz=tz+2.0;dist=15.8;cam.shift_y=float(os.environ.get('SHIFT_Y','0'));co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
 co.location=(tx+1.8,-dist,cz);co.rotation_euler=(Vector(tgt)-co.location).to_track_quat('-Z','Y').to_euler()
 sc.render.engine='CYCLES';sc.cycles.samples=SPP;sc.cycles.use_denoising=True;sc.cycles.device='CPU';sc.render.film_transparent=True
 sc.view_settings.view_transform='Standard';sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
